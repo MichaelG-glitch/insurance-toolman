@@ -101,7 +101,11 @@ src/
 ├── _includes/
 │   ├── layouts/base.njk           頁面骨架
 │   └── partials/                  共用片段（頂欄、頁尾、Logo、4 種頂欄）
-├── _data/icons.js                 觀念頁卡片圖示表
+├── sitemap.njk                    自動產出 /sitemap.xml
+├── _data/
+│   ├── icons.js                  觀念頁卡片圖示表
+│   ├── analytics.js              GA4 測量 ID
+│   └── site.js                   正式站網址、Search Console 驗證碼（可空白）
 └── assets/
     ├── theme.css                  色票（明暗）
     ├── site.css                   全域排版
@@ -174,6 +178,14 @@ src/
 2. 推送 `main` 後，GitHub Actions（`build.yml`）自動 build → verify → deploy 到 GitHub Pages。
 3. `_site/` 與 `node_modules/` 已 gitignore，不要提交。
 4. verify job 會動態檢查：每個 `src/**/index.njk` 都要有對應的 `_site` 產出，因此新增頁面會自動納入驗證，無需改 `build.yml`。
+
+## 搜尋引擎
+
+- `src/sitemap.njk` 會自動產出 `/sitemap.xml`，列出全部公開 HTML 頁的絕對網址。`lastmod` 取自該頁 `reviewed`（或 front matter 的 `date`），沒有就省略。sitemap 本身不列入站內列表。
+- 正式網址：`https://michaelg-glitch.github.io/insurance-toolman/sitemap.xml`。
+- Google Search Console 驗證碼寫在 `src/_data/site.js` 的 `googleSiteVerification`；空白時頁面不會輸出驗證標籤。
+- 每頁 `<head>` 會自動加上 `<link rel="canonical">`（絕對網址，由 `site.url` 與頁面路徑組成，避免重複或漏掉 `/insurance-toolman`）。
+- 不要另加 `robots.txt`：Google 只讀網域根目錄（`michaelg-glitch.github.io/robots.txt`），放在子路徑無效。
 
 ## 內容時效
 

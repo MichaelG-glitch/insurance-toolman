@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 {% if description %}<meta name="description" content="{{ description }}">{% endif %}
+{% if site.googleSiteVerification %}<meta name="google-site-verification" content="{{ site.googleSiteVerification }}">{% endif %}
 <meta name="theme-color" content="#6B4A2F">
 <title>{{ title }}</title>
+<link rel="canonical" href="{{ page.url | absoluteUrl(site.url) }}">
 <link rel="stylesheet" href="{{ page.url | relbase }}assets/theme.css">
 <link rel="icon" type="image/svg+xml" href="{{ page.url | relbase }}assets/favicon.svg">
 <link rel="stylesheet" href="{{ page.url | relbase }}assets/brand.css">
