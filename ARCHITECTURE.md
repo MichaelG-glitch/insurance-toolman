@@ -2,9 +2,9 @@
 
 本文件的「真相」是這個 Git 儲存庫。當 AI 技能、文件或對話與本檔不一致時，以本檔與實際程式碼為準。
 
-## 網站地圖（39 頁）
+## 網站地圖（40 頁）
 
-統計：首頁、關於、問答、3 個分類頁、8 個工具、9 個車禍實務、16 個觀念，共 39 頁 HTML。
+統計：首頁、關於、問答、3 個分類頁、8 個工具、9 個車禍實務、17 個觀念，共 40 頁 HTML。
 
 ```
 保險工具人 insurance-toolman
@@ -48,7 +48,8 @@
 │   ├── /learn/car-insurance-driver-injury/  駕駛人傷害險：保駕駛自己抽屜 〔元件頁〕
 │   ├── /learn/car-insurance-fees-services/  費用與服務：律師費、道路救援抽屜 〔元件頁〕
 │   ├── /learn/bicycle-drunk-riding/         酒後騎腳踏車、電動腳踏車算不算酒駕 〔元件頁〕
-│   └── /learn/dealer-consent-auto-insurance/ 車商說「要我們同意，別家才能報價」：新車主可以怎麼回應 〔元件頁〕
+│   ├── /learn/dealer-consent-auto-insurance/ 車商說「要我們同意，別家才能報價」：新車主可以怎麼回應 〔元件頁〕
+│   └── /learn/car-insurance-malicious-damage/ 路人惡意踩車、刮車、砸車：甲乙丙式車體險賠不賠 〔元件頁〕
 │
 ├── /qa/                                     常見問答            〔純文字 + 手風琴〕
 │
@@ -60,7 +61,7 @@
 ```mermaid
 flowchart TB
   subgraph src["src/ —— 唯一手動編輯處"]
-    content["內容頁（39 頁）<br/>*/index.njk ＋ front matter"]
+    content["內容頁（40 頁）<br/>*/index.njk ＋ front matter"]
     tmpl["模板與共用片段<br/>_includes/layouts/base.njk（骨架）<br/>_includes/partials/（頂欄·頁尾·Logo·4 種頂欄）"]
     css["全域樣式（單一來源）<br/>theme.css 色票 · site.css 排版<br/>brand.css 品牌 · components.css 元件"]
     pagecss["複雜頁獨立資源<br/>assets/pages/*.css/.js（6 頁）＋ related.css"]
